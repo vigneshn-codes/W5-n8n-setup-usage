@@ -406,4 +406,5 @@ Week 4 ── Add AI nodes (LangChain/OpenAI)
 
 ---
 
-*Last updated: 2024 · Built with ❤️ using n8n*
+## ⚖️ Author
+_Vignesh Nagarajan - AI Engineer_
