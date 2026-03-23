@@ -1,0 +1,50 @@
+1. Automation vs AI Automation
+Automation: we can set 6am good morning motivational message for 365 days using excel/other tools sheet
+AI Automation: We can set 6am good morning motivation message for 365 days with AI decision, prediction and Analysis without human intervene.
+
+2. Types of AI Automation:
+2.1 ETL (Extract, Transform, Loan)
+2.2 UI Automation (PyautoGUI, playwright)
+2.3 API Automation (Flask-> HTTP)
+
+3. Why n8n and its uses:
+3.1 Open source
+3.2 Drag and drop node (build in langchain)
+3.3 Low cost (less cost effective)
+3.4 Flexible than Make, Zapier and Pabbly
+
+4. N8n platform setup types:
+4.1 Local setup (data secured and cost effective)
+4.2 Self-host (cloud) (almost 800 rupees per month) - Best option
+4.3 Production (n8n.io) (almost 2000+ GSTrupees per month)
+
+5. Local setup
+5.1 INstall Node.js
+5.2 npm install n8n -g (command to install n8n in local machine)
+
+6. Self-host n8n
+6.1 Hostinger.com -> My account -> login with gmail -> update your information -> VPS -> KVM VPS -> Select OS -> Application -> n8n -> Set root password -> KVM2 (999rs/month) -> Choose payment -> VPS server -> manage app -> n8n self-host cloud service opens
+
+7. Production 
+7.1 n8n.io -> Sign in with your emailID -> Canvas -> Create workflow 
+
+8. n8n Application firstpage tour:
+8.1 Explain about fields on overview, workflow, Credentials, evaluations, templates, variables, insights
+
+9. Canvas Editor Tour:
+9.1 Workflow -> create workflow -> Editor -> check all the available fields
+
+10. n8n node tour:
+10.1 open nodes panel
+10.2 N is the shortcut key in Mac
+
+11. Sticky notes & Docs:
+11.1 Use sticky note node for all workflow and keep the details
+11.2 Check documentation under each node -> Docs
+
+12. Keyboard shortcuts 
+N -> open nodes panel
+cmd + o -> open window
+cmd + s -> save workflow
+D -> Activate/Deactivate
+Space -> Rename node title

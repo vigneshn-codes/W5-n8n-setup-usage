@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>n8n AI Automation – Complete Learning Guide</title>
+<style>
+  @import url('data:text/css,');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #ffffff;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    padding: 20px;
+    min-width: 820px;
+  }
+  .page-header {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .page-header h1 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #1a1a2e;
+    letter-spacing: -0.5px;
+  }
+  .page-header p {
+    font-size: 12px;
+    color: #666;
+    margin-top: 4px;
+  }
+  .badge-main {
+    display: inline-block;
+    background: #ff6b35;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-left: 8px;
+    vertical-align: middle;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    max-width: 780px;
+    margin: 14px auto 0;
+  }
+  .grid-full {
+    max-width: 780px;
+    margin: 14px auto 0;
+  }
+
+  /* Card */
+  .card {
+    border-radius: 12px;
+    border: 1.5px solid #e5e7eb;
+    background: #fff;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    color: #fff;
+  }
+  .card-header-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .card-header-emoji { font-size: 15px; }
+  .card-header-title { font-size: 12px; font-weight: 700; color: #fff; }
+  .card-header-sub { font-size: 9px; color: rgba(255,255,255,0.75); font-style: italic; margin-top: 1px; }
+  .card-badge {
+    font-size: 8px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.22);
+    color: #fff;
+    padding: 2px 7px;
+    border-radius: 20px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+  .card-body {
+    padding: 12px;
+  }
+
+  /* Colors */
+  .grn  { background: #0d7a55; border-color: #0d7a55; }
+  .pur  { background: #5c35c9; border-color: #5c35c9; }
+  .amb  { background: #b06000; border-color: #b06000; }
+  .red  { background: #c0392b; border-color: #c0392b; }
+  .blu  { background: #1a6db5; border-color: #1a6db5; }
+  .teal { background: #0a7b7b; border-color: #0a7b7b; }
+
+  /* Node */
+  .flow-row {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: nowrap;
+    margin-bottom: 6px;
+  }
+  .flow-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  .node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 1.5px solid;
+    padding: 5px 8px;
+    min-width: 64px;
+    text-align: center;
+    position: relative;
+  }
+  .node-emoji { font-size: 15px; line-height: 1; }
+  .node-label { font-size: 9px; font-weight: 700; margin-top: 2px; line-height: 1.2; }
+  .node-sub   { font-size: 8px; color: #888; margin-top: 1px; }
+
+  /* Node tints */
+  .node-grn  { background: #e6f4ef; border-color: #0d7a55; color: #0d7a55; }
+  .node-pur  { background: #ede9fb; border-color: #5c35c9; color: #5c35c9; }
+  .node-amb  { background: #fdf0de; border-color: #b06000; color: #b06000; }
+  .node-red  { background: #fdecea; border-color: #c0392b; color: #c0392b; }
+  .node-blu  { background: #e3eef9; border-color: #1a6db5; color: #1a6db5; }
+  .node-teal { background: #e0f4f4; border-color: #0a7b7b; color: #0a7b7b; }
+  .node-gray { background: #f5f5f5; border-color: #888; color: #555; }
+
+  /* SVG Arrow spacer */
+  .arrow-svg { display: inline-block; vertical-align: middle; }
+  .arrow-v-svg { display: block; margin: 0 auto; }
+
+  /* Pill tags */
+  .pill {
+    display: inline-block;
+    font-size: 8px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 10px;
+    margin: 0 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .pill-grn  { background: #e6f4ef; color: #0d7a55; }
+  .pill-red  { background: #fdecea; color: #c0392b; }
+  .pill-blu  { background: #e3eef9; color: #1a6db5; }
+  .pill-amb  { background: #fdf0de; color: #b06000; }
+
+  /* Loop dashed box */
+  .loop-box {
+    border: 1.5px dashed;
+    border-radius: 8px;
+    padding: 6px 8px 6px;
+    position: relative;
+    margin-top: 4px;
+  }
+  .loop-title {
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    font-size: 8px;
+    font-weight: 700;
+    padding: 0 5px;
+    white-space: nowrap;
+  }
+
+  /* use-case line */
+  .use-case {
+    font-size: 10px;
+    color: #888;
+    font-style: italic;
+    margin-bottom: 8px;
+  }
+
+  /* Shortcut grid */
+  .shortcut-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .shortcut-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 4px 6px;
+  }
+  .kbd {
+    display: inline-block;
+    background: #1a1a2e;
+    color: #fff;
+    font-size: 8px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-family: monospace;
+  }
+  .shortcut-desc { font-size: 8px; color: #555; }
+
+  /* Summary bar */
+  .summary-bar {
+    max-width: 780px;
+    margin: 14px auto 0;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border-radius: 10px;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .summary-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 9px;
+    color: rgba(255,255,255,0.8);
+  }
+  .summary-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .footer {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 9px;
+    color: #aaa;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes march-grn  { to { stroke-dashoffset: -18; } }
+  @keyframes march-pur  { to { stroke-dashoffset: -18; } }
+  @keyframes march-amb  { to { stroke-dashoffset: -18; } }
+  @keyframes march-red  { to { stroke-dashoffset: -18; } }
+  @keyframes march-blu  { to { stroke-dashoffset: -18; } }
+  @keyframes march-teal { to { stroke-dashoffset: -18; } }
+  @keyframes march-gray { to { stroke-dashoffset: -18; } }
+
+  .arr-grn  { stroke: #0d7a55; stroke-dasharray: 5 3; animation: march-grn  1.1s linear infinite; }
+  .arr-pur  { stroke: #5c35c9; stroke-dasharray: 5 3; animation: march-pur  1.3s linear infinite; }
+  .arr-amb  { stroke: #b06000; stroke-dasharray: 5 3; animation: march-amb  1.0s linear infinite; }
+  .arr-red  { stroke: #c0392b; stroke-dasharray: 5 3; animation: march-red  1.5s linear infinite; }
+  .arr-blu  { stroke: #1a6db5; stroke-dasharray: 5 3; animation: march-blu  1.2s linear infinite; }
+  .arr-teal { stroke: #0a7b7b; stroke-dasharray: 5 3; animation: march-teal 0.9s linear infinite; }
+  .arr-gray { stroke: #888888; stroke-dasharray: 5 3; animation: march-gray 1.4s linear infinite; }
+
+  /* pulse for start nodes */
+  @keyframes pulse-border {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(13,122,85,0.4); }
+    50%       { box-shadow: 0 0 0 4px rgba(13,122,85,0.0); }
+  }
+  .pulse { animation: pulse-border 2s ease-in-out infinite; }
+
+  /* fade-in stagger for cards */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .card { animation: fadeUp 0.5s ease both; }
+  .grid .card:nth-child(1) { animation-delay: 0.05s; }
+  .grid .card:nth-child(2) { animation-delay: 0.15s; }
+  .grid .card:nth-child(3) { animation-delay: 0.25s; }
+  .grid .card:nth-child(4) { animation-delay: 0.35s; }
+  .grid-3 .card:nth-child(1) { animation-delay: 0.40s; }
+  .grid-3 .card:nth-child(2) { animation-delay: 0.50s; }
+  .grid-3 .card:nth-child(3) { animation-delay: 0.60s; }
+  .grid-full .card { animation-delay: 0.65s; }
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<div class="page-header">
+  <h1>n8n AI Automation <span class="badge-main">Full Guide</span></h1>
+  <p>Automation vs AI Automation · Types · Setup · Canvas · Shortcuts · Best Practices</p>
+</div>
+
+<!-- ═══ ROW 1: 2×2 GRID ═══ -->
+<div class="grid">
+
+  <!-- CARD 1: Automation vs AI Automation (GREEN) -->
+  <div class="card">
+    <div class="card-header grn">
+      <div class="card-header-left">
+        <span class="card-header-emoji">⚡</span>
+        <div>
+          <div class="card-header-title">Automation vs AI Automation</div>
+          <div class="card-header-sub">Rule-based vs Intelligent Decision</div>
+        </div>
+      </div>
+      <span class="card-badge">Concept</span>
+    </div>
+    <div class="card-body">
+      <div class="use-case">📌 e.g. Send motivational message at 6AM daily</div>
+
+      <!-- Regular Automation flow -->
+      <div style="font-size:8px;font-weight:700;color:#0d7a55;margin-bottom:4px;">🔵 REGULAR AUTOMATION</div>
+      <div class="flow-row" style="flex-wrap:wrap;gap:3px;align-items:center;">
+        <div class="node node-gray">
+          <span class="node-emoji">📅</span>
+          <span class="node-label">Schedule</span>
+          <span class="node-sub">6AM Trigger</span>
+        </div>
+        <!-- arrow -->
+        <svg class="arrow-svg" width="28" height="14">
+          <line x1="2" y1="7" x2="20" y2="7" stroke-width="1.8" class="arr-gray"/>
+          <polygon points="20,4 26,7 20,10" fill="#888888"/>
+        </svg>
+        <div class="node node-gray">
+          <span class="node-emoji">📊</span>
+          <span class="node-label">Excel Sheet</span>
+          <span class="node-sub">365 rows</span>
+        </div>
+        <svg class="arrow-svg" width="28" height="14">
+          <line x1="2" y1="7" x2="20" y2="7" stroke-width="1.8" class="arr-gray"/>
+          <polygon points="20,4 26,7 20,10" fill="#888888"/>
+        </svg>
+        <div class="node node-gray">
+          <span class="node-emoji">📤</span>
+          <span class="node-label">Send MSG</span>
+          <span class="node-sub">Fixed text</span>
+        </div>
+      </div>
+
+      <!-- Arrow down -->
+      <div style="display:flex;align-items:center;margin:5px 0 5px 8px;gap:6px;">
+        <svg width="14" height="22">
+          <line x1="7" y1="2" x2="7" y2="20" stroke-width="1.8" class="arr-grn"/>
+          <polygon points="4,18 7,22 10,18" fill="#0d7a55"/>
+        </svg>
+        <span style="font-size:8px;color:#0d7a55;font-weight:600;">🤖 AI UPGRADE</span>
+      </div>
+
+      <!-- AI Automation flow -->
+      <div style="font-size:8px;font-weight:700;color:#0d7a55;margin-bottom:4px;">🟢 AI AUTOMATION</div>
+      <div class="flow-row" style="flex-wrap:wrap;gap:3px;align-items:center;">
+        <div class="node node-grn">
+          <span class="node-emoji">📅</span>
+          <span class="node-label">Schedule</span>
+          <span class="node-sub">6AM Trigger</span>
+        </div>
+        <svg class="arrow-svg" width="28" height="14">
+          <line x1="2" y1="7" x2="20" y2="7" stroke-width="1.8" class="arr-grn"/>
+          <polygon points="20,4 26,7 20,10" fill="#0d7a55"/>
+        </svg>
+        <div class="node node-grn pulse">
+          <span class="node-emoji">🧠</span>
+          <span class="node-label">AI Engine</span>
+          <span class="node-sub">Predict+Decide</span>
+        </div>
+        <svg class="arrow-svg" width="28" height="14">
+          <line x1="2" y1="7" x2="20" y2="7" stroke-width="1.8" class="arr-grn"/>
+          <polygon points="20,4 26,7 20,10" fill="#0d7a55"/>
+        </svg>
+        <div class="node node-grn">
+          <span class="node-emoji">💬</span>
+          <span class="node-label">Smart MSG</span>
+          <span class="node-sub">Personalised</span>
+        </div>
+      </div>
+      <div style="margin-top:6px;font-size:8px;color:#555;background:#e6f4ef;border-radius:6px;padding:4px 7px;">
+        ✅ <b>No human intervention</b> · AI decides content based on context & mood
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 2: Types of AI Automation (PURPLE) -->
+  <div class="card">
+    <div class="card-header pur">
+      <div class="card-header-left">
+        <span class="card-header-emoji">🔀</span>
+        <div>
+          <div class="card-header-title">Types of AI Automation</div>
+          <div class="card-header-sub">ETL · UI · API Automation</div>
+        </div>
+      </div>
+      <span class="card-badge">Types</span>
+    </div>
+    <div class="card-body">
+      <div class="use-case">📌 3 main automation paradigms in enterprise workflows</div>
+
+      <!-- Type 1: ETL -->
+      <div style="margin-bottom:7px;">
+        <div style="font-size:8px;font-weight:700;color:#5c35c9;margin-bottom:3px;">2.1 · ETL — Extract, Transform, Load</div>
+        <div class="flow-row" style="gap:3px;align-items:center;">
+          <div class="node node-pur" style="min-width:52px;">
+            <span class="node-emoji">📥</span>
+            <span class="node-label">Extract</span>
+            <span class="node-sub">Source DB</span>
+          </div>
+          <svg class="arrow-svg" width="24" height="14">
+            <line x1="2" y1="7" x2="17" y2="7" stroke-width="1.8" class="arr-pur"/>
+            <polygon points="17,4 22,7 17,10" fill="#5c35c9"/>
+          </svg>
+          <div class="node node-pur" style="min-width:52px;">
+            <span class="node-emoji">🔄</span>
+            <span class="node-label">Transform</span>
+            <span class="node-sub">Clean+Map</span>
+          </div>
+          <svg class="arrow-svg" width="24" height="14">
+            <line x1="2" y1="7" x2="17" y2="7" stroke-width="1.8" class="arr-pur"/>
+            <polygon points="17,4 22,7 17,10" fill="#5c35c9"/>
+          </svg>
+          <div class="node node-pur" style="min-width:52px;">
+            <span class="node-emoji">📤</span>
+            <span class="node-label">Load</span>
+            <span class="node-sub">Target DB</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Type 2: UI -->
+      <div style="margin-bottom:7px;">
+        <div style="font-size:8px;font-weight:700;color:#5c35c9;margin-bottom:3px;">2.2 · UI Automation</div>
+        <div class="flow-row" style="gap:3px;align-items:center;">
+          <div class="node node-pur" style="min-width:72px;">
+            <span class="node-emoji">🖱️</span>
+            <span class="node-label">PyAutoGUI</span>
+            <span class="node-sub">Mouse+Keys</span>
+          </div>
+          <svg class="arrow-svg" width="24" height="14">
+            <line x1="2" y1="7" x2="17" y2="7" stroke-width="1.8" class="arr-pur"/>
+            <polygon points="17,4 22,7 17,10" fill="#5c35c9"/>
+          </svg>
+          <div class="node node-pur" style="min-width:72px;">
+            <span class="node-emoji">🎭</span>
+            <span class="node-label">Playwright</span>
+            <span class="node-sub">Browser Bot</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Type 3: API -->
+      <div>
+        <div style="font-size:8px;font-weight:700;color:#5c35c9;margin-bottom:3px;">2.3 · API Automation</div>
+        <div class="flow-row" style="gap:3px;align-items:center;">
+          <div class="node node-pur" style="min-width:60px;">
+            <span class="node-emoji">🐍</span>
+            <span class="node-label">Flask App</span>
+            <span class="node-sub">Backend</span>
+          </div>
+          <svg class="arrow-svg" width="24" height="14">
+            <line x1="2" y1="7" x2="17" y2="7" stroke-width="1.8" class="arr-pur"/>
+            <polygon points="17,4 22,7 17,10" fill="#5c35c9"/>
+          </svg>
+          <div class="node node-pur" style="min-width:60px;">
+            <span class="node-emoji">🌐</span>
+            <span class="node-label">HTTP API</span>
+            <span class="node-sub">REST Calls</span>
+          </div>
+          <svg class="arrow-svg" width="24" height="14">
+            <line x1="2" y1="7" x2="17" y2="7" stroke-width="1.8" class="arr-pur"/>
+            <polygon points="17,4 22,7 17,10" fill="#5c35c9"/>
+          </svg>
+          <div class="node node-pur" style="min-width:60px;">
+            <span class="node-emoji">⚙️</span>
+            <span class="node-label">n8n Node</span>
+            <span class="node-sub">Trigger</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 3: Why n8n (AMBER) -->
+  <div class="card">
+    <div class="card-header amb">
+      <div class="card-header-left">
+        <span class="card-header-emoji">🤔</span>
+        <div>
+          <div class="card-header-title">Why n8n?</div>
+          <div class="card-header-sub">vs Make · Zapier · Pabbly</div>
+        </div>
+      </div>
+      <span class="card-badge">Benefits</span>
+    </div>
+    <div class="card-body">
+      <div class="use-case">📌 Best low-cost open-source workflow automation platform</div>
+
+      <div class="flow-row" style="gap:4px;align-items:stretch;flex-wrap:wrap;">
+        <!-- Column of benefits -->
+        <div style="display:flex;flex-direction:column;gap:4px;flex:1;">
+
+          <div style="display:flex;align-items:center;gap:4px;">
+            <div class="node node-amb" style="min-width:110px;">
+              <span class="node-emoji">🔓</span>
+              <span class="node-label">Open Source</span>
+              <span class="node-sub">MIT licensed</span>
+            </div>
+          </div>
+
+          <svg class="arrow-v-svg" width="14" height="16" style="margin-left:55px;">
+            <line x1="7" y1="2" x2="7" y2="14" stroke-width="1.8" class="arr-amb"/>
+            <polygon points="4,12 7,16 10,12" fill="#b06000"/>
+          </svg>
+
+          <div style="display:flex;align-items:center;gap:4px;">
+            <div class="node node-amb" style="min-width:110px;">
+              <span class="node-emoji">🔌</span>
+              <span class="node-label">Drag & Drop</span>
+              <span class="node-sub">LangChain built-in</span>
+            </div>
+          </div>
+
+          <svg class="arrow-v-svg" width="14" height="16" style="margin-left:55px;">
+            <line x1="7" y1="2" x2="7" y2="14" stroke-width="1.8" class="arr-amb"/>
+            <polygon points="4,12 7,16 10,12" fill="#b06000"/>
+          </svg>
+
+          <div style="display:flex;align-items:center;gap:4px;">
+            <div class="node node-amb" style="min-width:110px;">
+              <span class="node-emoji">💰</span>
+              <span class="node-label">Low Cost</span>
+              <span class="node-sub">Self-host option</span>
+            </div>
+          </div>
+
+          <svg class="arrow-v-svg" width="14" height="16" style="margin-left:55px;">
+            <line x1="7" y1="2" x2="7" y2="14" stroke-width="1.8" class="arr-amb"/>
+            <polygon points="4,12 7,16 10,12" fill="#b06000"/>
+          </svg>
+
+          <div style="display:flex;align-items:center;gap:4px;">
+            <div class="node node-amb" style="min-width:110px;">
+              <span class="node-emoji">🏆</span>
+              <span class="node-label">Most Flexible</span>
+              <span class="node-sub">vs Make/Zapier/Pabbly</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comparison column -->
+        <div style="display:flex;flex-direction:column;gap:4px;justify-content:center;min-width:100px;">
+          <div style="background:#fdf0de;border-radius:7px;padding:5px 7px;font-size:8px;color:#555;">
+            <div style="font-weight:700;color:#b06000;margin-bottom:2px;">vs Competitors</div>
+            <div>❌ Make — pricey</div>
+            <div>❌ Zapier — limited</div>
+            <div>❌ Pabbly — basic</div>
+            <div style="margin-top:3px;color:#0d7a55;font-weight:600;">✅ n8n — wins!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 4: Setup Types (RED) -->
+  <div class="card">
+    <div class="card-header red">
+      <div class="card-header-left">
+        <span class="card-header-emoji">🚀</span>
+        <div>
+          <div class="card-header-title">n8n Setup Types</div>
+          <div class="card-header-sub">Local · Self-Host · Production</div>
+        </div>
+      </div>
+      <span class="card-badge">Setup</span>
+    </div>
+    <div class="card-body">
+      <div class="use-case">📌 Choose based on cost, security & scale needs</div>
+
+      <!-- Decision start -->
+      <div style="display:flex;flex-direction:column;align-items:center;gap:0;">
+        <div class="node node-red" style="min-width:90px;">
+          <span class="node-emoji">🎯</span>
+          <span class="node-label">Choose Setup</span>
+        </div>
+
+        <!-- Branch row -->
+        <div style="display:flex;align-items:flex-start;gap:8px;margin-top:6px;">
+
+          <!-- Local branch -->
+          <div class="flow-col">
+            <svg width="14" height="20">
+              <line x1="7" y1="2" x2="7" y2="18" stroke-width="1.8" class="arr-red"/>
+              <polygon points="4,16 7,20 10,16" fill="#c0392b"/>
+            </svg>
+            <span class="pill pill-grn">Local</span>
+            <div class="node node-red" style="margin-top:3px;min-width:80px;">
+              <span class="node-emoji">💻</span>
+              <span class="node-label">Local Setup</span>
+              <span class="node-sub">Free · Secure</span>
+            </div>
+            <div style="font-size:7.5px;color:#555;margin-top:3px;text-align:center;">
+              Node.js<br/>npm install n8n -g
+            </div>
+          </div>
+
+          <!-- Self-host branch -->
+          <div class="flow-col">
+            <svg width="14" height="20">
+              <line x1="7" y1="2" x2="7" y2="18" stroke-width="1.8" class="arr-red"/>
+              <polygon points="4,16 7,20 10,16" fill="#c0392b"/>
+            </svg>
+            <span class="pill pill-amb">Self-Host</span>
+            <div class="node node-red" style="margin-top:3px;min-width:80px;">
+              <span class="node-emoji">☁️</span>
+              <span class="node-label">VPS Cloud</span>
+              <span class="node-sub">~₹999/mo</span>
+            </div>
+            <div style="font-size:7.5px;color:#555;margin-top:3px;text-align:center;">
+              Hostinger<br/>KVM2 VPS ⭐
+            </div>
+          </div>
+
+          <!-- Production branch -->
+          <div class="flow-col">
+            <svg width="14" height="20">
+              <line x1="7" y1="2" x2="7" y2="18" stroke-width="1.8" class="arr-red"/>
+              <polygon points="4,16 7,20 10,16" fill="#c0392b"/>
+            </svg>
+            <span class="pill pill-red">Cloud</span>
+            <div class="node node-red" style="margin-top:3px;min-width:80px;">
+              <span class="node-emoji">🌐</span>
+              <span class="node-label">n8n.io</span>
+              <span class="node-sub">₹2000+/mo</span>
+            </div>
+            <div style="font-size:7.5px;color:#555;margin-top:3px;text-align:center;">
+              Managed<br/>Sign in+Go
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:6px;font-size:7.5px;background:#fdecea;border-radius:5px;padding:3px 8px;color:#c0392b;font-weight:600;">
+          ⭐ Best option: Self-host on Hostinger KVM2
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<!-- /grid -->
+
+
+<!-- ═══ ROW 2: 3-column grid ═══ -->
+<div class="grid-3">
+
+  <!-- CARD 5: Local Setup Steps (BLUE) -->
+  <div class="card">
+    <div class="card-header blu">
+      <div class="card-header-left">
+        <span class="card-header-emoji">💻</span>
+        <div>
+          <div class="card-header-title">Local Setup</div>
+          <div class="card-header-sub">Step-by-step install</div>
+        </div>
+      </div>
+      <span class="card-badge">Local</span>
+    </div>
+    <div class="card-body">
+      <div class="use-case">📌 Free, data stays on your machine</div>
+      <div class="flow-col" style="gap:2px;align-items:flex-start;">
+
+        <div class="node node-blu" style="width:100%;">
+          <span class="node-emoji">📦</span>
+          <span class="node-label">① Install Node.js</span>
+          <span class="node-sub">nodejs.org download</span>
+        </div>
+        <svg class="arrow-v-svg" width="14" height="16">
+          <line x1="7" y1="2" x2="7" y2="14" stroke-width="1.8" class="arr-blu"/>
+          <polygon points="4,12 7,16 10,12" fill="#1a6db5"/>
+        </svg>
+        <div class="node node-blu" style="width:100%;">
+          <span class="node-emoji">⌨️</span>
+          <span class="node-label">② npm install n8n -g</span>
+          <span class="node-sub">Global install</span>
+        </div>
+        <svg class="arrow-v-svg" width="14" height="16">
+          <line x1="7" y1="2" x2="7" y2="14" stroke-width="1.8" class="arr-blu"/>
+          <polygon points="4,12 7,16 10,12" fill="#1a6db5"/>
+        </svg>
+        <div class="node node-blu" style="width:100%;">
+          <span class="node-emoji">▶️</span>
+          <span class="node-label">③ Run: n8n</span>
+          <span class="node-sub">localhost:5678</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 6: Self-Host Steps (TEAL) -->
+  <div class="card">
+    <div class="card-header teal">
+      <div class="card-header-left">
+        <span class="card-header-emoji">☁️</span>
+        <div>
+          <div class="card-header-title">Self-Host (VPS)</div>
+          <div class="card-header-sub">Hostinger KVM2</div>
+        </div>
+      </div>
+      <span class="card-badge">Cloud ⭐</span>
+    </div>
+    <div class="card-body">
+      <div class="use-case">📌 Best balance of cost + control + uptime</div>
+      <div class="flow-col" style="gap:1px;align-items:flex-start;">
+
+        <div class="node node-teal" style="width:100%;">
+          <span class="node-emoji">🌐</span>
+          <span class="node-label">Hostinger.com</span>
+          <span class="node-sub">Login with Gmail</span>
+        </div>
+        <svg class="arrow-v-svg" width="14" height="14"><line x1="7" y1="2" x2="7" y2="12" stroke-width="1.8" class="arr-teal"/><polygon points="4,10 7,14 10,10" fill="#0a7b7b"/></svg>
+        <div class="node node-teal" style="width:100%;">
+          <span class="node-emoji">🖥️</span>
+          <span class="node-label">VPS → KVM2</span>
+          <span class="node-sub">₹999/month plan</span>
+        </div>
+        <svg class="arrow-v-svg" width="14" height="14"><line x1="7" y1="2" x2="7" y2="12" stroke-width="1.8" class="arr-teal"/><polygon points="4,10 7,14 10,10" fill="#0a7b7b"/></svg>
+        <div class="node node-teal" style="width:100%;">
+          <span class="node-emoji">⚙️</span>
+          <span class="node-label">OS → App → n8n</span>
+          <span class="node-sub">Set root password</span>
+        </div>
+        <svg class="arrow-v-svg" width="14" height="14"><line x1="7" y1="2" x2="7" y2="12" stroke-width="1.8" class="arr-teal"/><polygon points="4,10 7,14 10,10" fill="#0a7b7b"/></svg>
+        <div class="node node-teal" style="width:100%;">
+          <span class="node-emoji">🚀</span>
+          <span class="node-label">Manage App</span>
+          <span class="node-sub">n8n cloud opens!</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 7: Canvas + Nodes Tour (GREEN) -->
+  <div class="card">
+    <div class="card-header grn">
+      <div class="card-header-left">
+        <span class="card-header-emoji">🎨</span>
+        <div>
+          <div class="card-header-title">Canvas Editor Tour</div>
+          <div class="card-header-sub">Workflow + Nodes + Docs</div>
+        </div>
+      </div>
+      <span class="card-badge">Editor</span>
+    </div>
+    <div class="card-body">
+      <div class="use-case">📌 Build workflows visually in the canvas</div>
+
+      <div class="flow-row" style="gap:3px;align-items:center;flex-wrap:wrap;">
+        <div class="node node-grn" style="min-width:60px;">
+          <span class="node-emoji">🗂️</span>
+          <span class="node-label">Overview</span>
+          <span class="node-sub">Dashboard</span>
+        </div>
+        <svg class="arrow-svg" width="22" height="14">
+          <line x1="2" y1="7" x2="15" y2="7" stroke-width="1.8" class="arr-grn"/>
+          <polygon points="15,4 20,7 15,10" fill="#0d7a55"/>
+        </svg>
+        <div class="node node-grn" style="min-width:60px;">
+          <span class="node-emoji">⚡</span>
+          <span class="node-label">Workflow</span>
+          <span class="node-sub">Create new</span>
+        </div>
+        <svg class="arrow-svg" width="22" height="14">
+          <line x1="2" y1="7" x2="15" y2="7" stroke-width="1.8" class="arr-grn"/>
+          <polygon points="15,4 20,7 15,10" fill="#0d7a55"/>
+        </svg>
+        <div class="node node-grn" style="min-width:55px;">
+          <span class="node-emoji">🔌</span>
+          <span class="node-label">Add Node</span>
+          <span class="node-sub">Press N</span>
+        </div>
+      </div>
+
+      <div style="margin-top:6px;display:flex;gap:3px;flex-wrap:wrap;">
+        <div class="node node-grn" style="min-width:55px;font-size:8px;">
+          <span class="node-emoji">🔑</span>
+          <span class="node-label">Credentials</span>
+        </div>
+        <div class="node node-grn" style="min-width:55px;">
+          <span class="node-emoji">📝</span>
+          <span class="node-label">Sticky Notes</span>
+        </div>
+        <div class="node node-grn" style="min-width:55px;">
+          <span class="node-emoji">📖</span>
+          <span class="node-label">Node Docs</span>
+        </div>
+        <div class="node node-grn" style="min-width:55px;">
+          <span class="node-emoji">🎛️</span>
+          <span class="node-label">Variables</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<!-- /grid-3 -->
+
+
+<!-- ═══ ROW 3: Full-width Shortcuts Card ═══ -->
+<div class="grid-full">
+  <div class="card">
+    <div class="card-header" style="background: linear-gradient(135deg,#1a1a2e,#16213e);">
+      <div class="card-header-left">
+        <span class="card-header-emoji">⌨️</span>
+        <div>
+          <div class="card-header-title">Keyboard Shortcuts & Quick Reference</div>
+          <div class="card-header-sub">n8n Canvas Productivity Keys</div>
+        </div>
+      </div>
+      <span class="card-badge">Shortcuts</span>
+    </div>
+    <div class="card-body">
+      <div class="use-case">📌 Master these shortcuts to build workflows 3× faster</div>
+      <div class="shortcut-grid">
+        <div class="shortcut-item">
+          <span class="kbd">N</span>
+          <span class="shortcut-desc">Open Nodes Panel</span>
+        </div>
+        <div class="shortcut-item">
+          <span class="kbd">⌘O</span>
+          <span class="shortcut-desc">Open Window</span>
+        </div>
+        <div class="shortcut-item">
+          <span class="kbd">⌘S</span>
+          <span class="shortcut-desc">Save Workflow</span>
+        </div>
+        <div class="shortcut-item">
+          <span class="kbd">D</span>
+          <span class="shortcut-desc">Activate / Deactivate</span>
+        </div>
+        <div class="shortcut-item">
+          <span class="kbd">Space</span>
+          <span class="shortcut-desc">Rename Node Title</span>
+        </div>
+        <div class="shortcut-item">
+          <span class="kbd">Tab</span>
+          <span class="shortcut-desc">Navigate Nodes</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══ SUMMARY BAR ═══ -->
+<div class="summary-bar">
+  <div class="summary-item">
+    <div class="summary-dot" style="background:#0d7a55;"></div>
+    AI Automation saves time via AI decisions
+  </div>
+  <div class="summary-item">
+    <div class="summary-dot" style="background:#5c35c9;"></div>
+    ETL · UI · API — 3 automation types
+  </div>
+  <div class="summary-item">
+    <div class="summary-dot" style="background:#b06000;"></div>
+    n8n beats Make/Zapier on flexibility+cost
+  </div>
+  <div class="summary-item">
+    <div class="summary-dot" style="background:#c0392b;"></div>
+    Best setup: Hostinger KVM2 self-host @ ₹999/mo
+  </div>
+  <div class="summary-item">
+    <div class="summary-dot" style="background:#1a6db5;"></div>
+    Canvas = visual drag-and-drop node builder
+  </div>
+</div>
+
+<div class="footer">
+  n8n · Node.js · LangChain · Playwright · PyAutoGUI · Flask · Hostinger VPS &nbsp;|&nbsp; 2024 n8n Learning Guide
+</div>
+
+</body>
+</html>
